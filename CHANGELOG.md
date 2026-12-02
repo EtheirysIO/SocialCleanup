@@ -3,6 +3,10 @@
 Each release's section is what Dalamud's plugin installer shows. CI publishes the section whose heading matches the tag
 (tag `v0.0.1.0` → `## 0.0.1.0`).
 
+## 0.0.1.2
+
+Updated for game version 2026.11.25.0000.0000. No functional changes.
+
 ## 0.0.1.1
 
 Adds the plugin icon. No functional changes.

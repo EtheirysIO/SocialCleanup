@@ -4,19 +4,19 @@ description: >
   DALAMUD_HOME at it so Dalamud.NET.Sdk can resolve Dalamud.dll, FFXIVClientStructs.dll and the other references.
 
 # The pin is deliberate. FFXIVClientStructs struct layouts are compiled into the plugin, so a release must be built
-# against the same Dalamud build the plugin was verified with in game. The default below is Dalamud 15.0.4.0
-# (API 15), the release-channel latest.zip promoted in goatcorp/dalamud-distrib commit 38d5859b on 2026-11-10.
+# against the same Dalamud build the plugin was verified with in game. The default below is Dalamud 15.0.4.2
+# (API 15), the release-channel latest.zip promoted in goatcorp/dalamud-distrib commit a30a47db on 2026-12-01.
 # When the plugin is re-verified against a new game version / Dalamud build, update both values together
 # (see "Updating for a new game patch" in README.md).
 inputs:
   url:
     description: URL of the Dalamud distribution zip.
     required: false
-    default: https://raw.githubusercontent.com/goatcorp/dalamud-distrib/38d5859b17b014bfdbfbbd5d60d9433333ce330b/latest.zip
+    default: https://raw.githubusercontent.com/goatcorp/dalamud-distrib/a30a47dbb11dbab750bacf8d9a647801d1b9efad/latest.zip
   sha256:
     description: Expected SHA-256 of that zip.
     required: false
-    default: e94d993bf91c8a43ce0959942602ebd18c831b788a133700150ceb928283129f
+    default: 2ead3c5917276763cd872c9b8594c66b2e1aae1a7181e6d35aaff3e0111aef08
 
 runs:
   using: composite

@@ -15,5 +15,5 @@ public static class SupportedGameVersion
     /// ffxiv_dx11.exe. If the running game's version differs in any way the plugin refuses ALL functionality
     /// (see <see cref="Safety.VersionGate"/>); bumping this constant without re-verification removes that protection.
     /// </summary>
-    public const string Value = "2026.11.03.0000.0000";
+    public const string Value = "2026.11.25.0000.0000";
 }

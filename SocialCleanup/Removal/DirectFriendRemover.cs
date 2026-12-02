@@ -22,7 +22,7 @@ namespace SocialCleanup.Removal;
 /// </summary>
 public sealed unsafe class DirectFriendRemover : IFriendRemover, IDisposable
 {
-    /// <summary>Function start (unique in .text for game 2026.11.03.0000.0000).</summary>
+    /// <summary>Function start (unique in .text for game 2026.11.25.0000.0000).</summary>
     public const string FunctionSignature =
         "48 89 5C 24 18 48 89 74 24 20 57 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 ?? ?? ?? ?? 48 8B 01 48 8B D9 8B FA FF 50 20";
 

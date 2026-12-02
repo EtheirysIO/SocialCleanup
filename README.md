@@ -231,7 +231,7 @@ hosts the package and generates the Dalamud repository listing itself. Everythin
   channel of repo.etheirys.io. A tag with a suffix, such as `vX.Y.Z.W-test1`, does the same as a GitHub pre-release
   and uploads to the **testing** channel.
 
-CI downloads a pinned Dalamud distribution (`goatcorp/dalamud-distrib`, currently Dalamud 15.0.4.0 for API 15) and
+CI downloads a pinned Dalamud distribution (`goatcorp/dalamud-distrib`, currently Dalamud 15.0.4.2 for API 15) and
 verifies its SHA-256 before building; see `.github/actions/setup-dalamud/action.yml`. Struct layouts from
 FFXIVClientStructs are compiled into the plugin, so a release should be built against the same Dalamud build it was
 tested with. To move the pin, take the commit of `goatcorp/dalamud-distrib` whose `latest.zip` you want, use

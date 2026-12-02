@@ -7,7 +7,7 @@ namespace SocialCleanup.Tests;
 
 public sealed class VersionGateTests
 {
-    private const string Supported = "2026.11.03.0000.0000";
+    private const string Supported = "2026.11.25.0000.0000";
 
     private static VersionGate Two(string? memory, string? file) =>
         VersionGate.Evaluate(Supported, new[]
@@ -23,7 +23,7 @@ public sealed class VersionGateTests
     [Fact]
     public void SupportedConstant_IsTheVerifiedVersion_AndWellFormed()
     {
-        Assert.Equal("2026.11.03.0000.0000", SupportedGameVersion.Value);
+        Assert.Equal("2026.11.25.0000.0000", SupportedGameVersion.Value);
         Assert.True(VersionGate.IsWellFormed(SupportedGameVersion.Value));
     }
 
@@ -44,23 +44,23 @@ public sealed class VersionGateTests
     [Fact]
     public void ExactMatch_AgainstTheRealConstant_Passes()
     {
-        var g = VersionGate.Evaluate(SupportedGameVersion.Value, new[] { new GameVersionSource("a", () => "2026.11.03.0000.0000") });
+        var g = VersionGate.Evaluate(SupportedGameVersion.Value, new[] { new GameVersionSource("a", () => "2026.11.25.0000.0000") });
         Assert.True(g.Passed);
     }
 
     // ------------------------------------------------------------------ any differing component blocks
 
     [Theory]
-    [InlineData("2027.11.03.0000.0000")] // year
-    [InlineData("2025.11.03.0000.0000")]
-    [InlineData("2026.12.03.0000.0000")] // month
-    [InlineData("2026.10.03.0000.0000")]
-    [InlineData("2026.11.04.0000.0000")] // day (newer is NOT fine)
-    [InlineData("2026.11.02.0000.0000")] // older
-    [InlineData("2026.11.03.0001.0000")] // build
-    [InlineData("2026.11.03.0000.0001")] // revision
-    [InlineData("2026.11.03.1000.0000")]
-    [InlineData("2026.11.03.0000.1000")]
+    [InlineData("2027.11.25.0000.0000")] // year
+    [InlineData("2025.11.25.0000.0000")]
+    [InlineData("2026.12.25.0000.0000")] // month
+    [InlineData("2026.10.25.0000.0000")]
+    [InlineData("2026.11.26.0000.0000")] // day (newer is NOT fine)
+    [InlineData("2026.11.24.0000.0000")] // older
+    [InlineData("2026.11.25.0001.0000")] // build
+    [InlineData("2026.11.25.0000.0001")] // revision
+    [InlineData("2026.11.25.1000.0000")]
+    [InlineData("2026.11.25.0000.1000")]
     public void AnyDifferingComponent_Blocks(string detected)
     {
         var g = Both(detected);
@@ -71,16 +71,16 @@ public sealed class VersionGateTests
     }
 
     [Theory]
-    [InlineData("2026.11.03")] // prefix
-    [InlineData("2026.11.03.0000")]
-    [InlineData("2026.11.03.0000.000")]
-    [InlineData("2026.11.03.0000.00000")] // supported as a prefix
-    [InlineData("2026.11.03.0000.0000.0")]
-    [InlineData("2026.11.03.0000.0000x")]
-    [InlineData("x2026.11.03.0000.0000")]
+    [InlineData("2026.11.25")] // prefix
+    [InlineData("2026.11.25.0000")]
+    [InlineData("2026.11.25.0000.000")]
+    [InlineData("2026.11.25.0000.00000")] // supported as a prefix
+    [InlineData("2026.11.25.0000.0000.0")]
+    [InlineData("2026.11.25.0000.0000x")]
+    [InlineData("x2026.11.25.0000.0000")]
     [InlineData("2026-11-03-0000-0000")]
     [InlineData("2026.11.3.0000.0000")]
-    [InlineData("2026.11.03.0000.0000 2026.11.03.0000.0000")]
+    [InlineData("2026.11.25.0000.0000 2026.11.25.0000.0000")]
     public void NoPrefixOrLooseMatching(string detected)
     {
         var g = Both(detected);
@@ -91,16 +91,16 @@ public sealed class VersionGateTests
     // ------------------------------------------------------------------ normalisation (whitespace / newline / trailing NUL only)
 
     [Theory]
-    [InlineData("2026.11.03.0000.0000\n")]
-    [InlineData("2026.11.03.0000.0000\r\n")]
-    [InlineData("2026.11.03.0000.0000 ")]
-    [InlineData("2026.11.03.0000.0000\t")]
-    [InlineData("  2026.11.03.0000.0000")]
-    [InlineData("\r\n2026.11.03.0000.0000\r\n")]
-    [InlineData("2026.11.03.0000.0000\0")]
-    [InlineData("2026.11.03.0000.0000\0\0\0\0\0\0\0\0\0\0\0\0")]
-    [InlineData("2026.11.03.0000.0000\r\n\0\0")]
-    [InlineData("2026.11.03.0000.0000\0 \n")]
+    [InlineData("2026.11.25.0000.0000\n")]
+    [InlineData("2026.11.25.0000.0000\r\n")]
+    [InlineData("2026.11.25.0000.0000 ")]
+    [InlineData("2026.11.25.0000.0000\t")]
+    [InlineData("  2026.11.25.0000.0000")]
+    [InlineData("\r\n2026.11.25.0000.0000\r\n")]
+    [InlineData("2026.11.25.0000.0000\0")]
+    [InlineData("2026.11.25.0000.0000\0\0\0\0\0\0\0\0\0\0\0\0")]
+    [InlineData("2026.11.25.0000.0000\r\n\0\0")]
+    [InlineData("2026.11.25.0000.0000\0 \n")]
     public void WhitespaceNewlineTrailingNul_AreNormalised_ThenExactMatch(string raw)
     {
         Assert.Equal(Supported, VersionGate.Normalize(raw));
@@ -110,15 +110,15 @@ public sealed class VersionGateTests
     }
 
     [Theory]
-    [InlineData("\02026.11.03.0000.0000")] // leading NUL
-    [InlineData("2026.11.03\0.0000.0000")] // embedded NUL
-    [InlineData("2026.11.03.0000.0000\0garbage")] // NUL-terminated with junk after: not a trailing NUL
-    [InlineData("﻿2026.11.03.0000.0000")] // BOM
-    [InlineData("2026.11.03.0000.0000 ")] // non-breaking space
-    [InlineData("2026.11.03.0000.0000　")] // ideographic space
-    [InlineData("٢٠٢٦.11.03.0000.0000")] // non-ASCII digits
-    [InlineData("２０２６.11.03.0000.0000")] // full-width digits
-    [InlineData("2026.11.03.0000.0000\v")] // vertical tab is not in the allowed set
+    [InlineData("\02026.11.25.0000.0000")] // leading NUL
+    [InlineData("2026.11.25\0.0000.0000")] // embedded NUL
+    [InlineData("2026.11.25.0000.0000\0garbage")] // NUL-terminated with junk after: not a trailing NUL
+    [InlineData("﻿2026.11.25.0000.0000")] // BOM
+    [InlineData("2026.11.25.0000.0000 ")] // non-breaking space
+    [InlineData("2026.11.25.0000.0000　")] // ideographic space
+    [InlineData("٢٠٢٦.11.25.0000.0000")] // non-ASCII digits
+    [InlineData("２０２６.11.25.0000.0000")] // full-width digits
+    [InlineData("2026.11.25.0000.0000\v")] // vertical tab is not in the allowed set
     public void NothingLooserThanTheAllowedNormalisation(string raw)
     {
         var g = Two(raw, Supported);
@@ -160,9 +160,9 @@ public sealed class VersionGateTests
     // ------------------------------------------------------------------ sources disagree
 
     [Theory]
-    [InlineData("2026.11.03.0000.0000", "2026.11.04.0000.0000")]
-    [InlineData("2026.11.04.0000.0000", "2026.11.03.0000.0000")]
-    [InlineData("2026.11.04.0000.0000", "2026.11.05.0000.0000")]
+    [InlineData("2026.11.25.0000.0000", "2026.11.26.0000.0000")]
+    [InlineData("2026.11.26.0000.0000", "2026.11.25.0000.0000")]
+    [InlineData("2026.11.26.0000.0000", "2026.11.27.0000.0000")]
     public void SourcesDisagree_Blocks_EvenIfOneMatches(string memory, string file)
     {
         var g = Two(memory, file);
@@ -180,7 +180,7 @@ public sealed class VersionGateTests
         {
             new GameVersionSource("a", () => Supported),
             new GameVersionSource("b", () => Supported),
-            new GameVersionSource("c", () => "2026.11.03.0000.0001"),
+            new GameVersionSource("c", () => "2026.11.25.0000.0001"),
         });
         Assert.False(g.Passed);
         Assert.Contains("disagree", g.Reason);
@@ -238,9 +238,9 @@ public sealed class VersionGateTests
 
     [Theory]
     [InlineData("")]
-    [InlineData("2026.11.03")]
+    [InlineData("2026.11.25")]
     [InlineData("garbage")]
-    [InlineData(" 2026.11.03.0000.0000")] // the constant itself is never normalised
+    [InlineData(" 2026.11.25.0000.0000")] // the constant itself is never normalised
     public void MalformedSupportedConstant_Blocks_EvenWhenSourcesEqualIt(string supported)
     {
         var g = VersionGate.Evaluate(supported, new[] { new GameVersionSource("a", () => supported) });
@@ -265,7 +265,7 @@ public sealed class VersionGateTests
     {
         VersionGate.EnsurePassed(Both(Supported), "X"); // no throw
 
-        var ex = Assert.Throws<InvalidOperationException>(() => VersionGate.EnsurePassed(Both("2026.11.04.0000.0000"), "DirectFriendRemover"));
+        var ex = Assert.Throws<InvalidOperationException>(() => VersionGate.EnsurePassed(Both("2026.11.26.0000.0000"), "DirectFriendRemover"));
         Assert.Contains("DirectFriendRemover", ex.Message);
         Assert.Contains("BLOCKED", ex.Message);
         Assert.Throws<InvalidOperationException>(() => VersionGate.EnsurePassed(null, "FriendListReader"));

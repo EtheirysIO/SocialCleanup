@@ -11,7 +11,7 @@ using SocialCleanup.Safety;
 namespace SocialCleanup.Removal;
 
 /// <summary>
-/// Fast mode's two hooks (game 2026.11.03; static analysis, see the report):
+/// Fast mode's two hooks (game 2026.11.25; static analysis, see the report):
 /// <list type="bullet">
 /// <item>The RemoveFriend reply handler <c>void (uint, byte* payload)</c>: logs every reply (ContentId, result, flags,
 /// name), raises <see cref="ReplyReceived"/>, and decides — once, before the game's handler runs, by
@@ -30,10 +30,10 @@ namespace SocialCleanup.Removal;
 /// </summary>
 public sealed unsafe class ReloadSuppressor : IReloadSuppressor, IDisposable
 {
-    /// <summary>Reply handler 0x1419DECF0 (unique in .text).</summary>
+    /// <summary>Reply handler 0x1419DF9F0 (unique in .text).</summary>
     public const string ReplyHandlerSignature = "40 56 41 56 48 83 EC 48 48 8B 0D ?? ?? ?? ?? 4C 8B F2";
 
-    /// <summary>InfoProxyFriendList RequestData 0x140969E90 (unique only with the full tail).</summary>
+    /// <summary>InfoProxyFriendList RequestData 0x14096AE60 (unique only with the full tail).</summary>
     public const string RequestDataSignature =
         "40 53 48 81 EC 80 0F 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 70 0F 00 00 48 8B D9 48 8B 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? " +
         "48 85 C0 0F 84 ?? ?? ?? ?? 44 0F B6 43 18 33 C9 38 8B E2 3A 00 00";
